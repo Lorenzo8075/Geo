@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mundo-afora
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: "mundo-afora 4"
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    numInstances: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
