@@ -1,0 +1,15 @@
+# Render Blueprint: one web service runs the whole game (TV page, phone page, real-time server).
+# Rooms live in memory, so keep it at ONE instance.
+services:
+  - type: web
+    name: mundo-afora
+    runtime: node
+    plan: free            # fine for testing; switch to "starter" (always on) before you share it widely
+    region: virginia      # closest Render region to Brazil
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    numInstances: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

@@ -1,0 +1,39 @@
+/* Shared base. Written for old browsers: no flex `gap`, no `inset`, no `aspect-ratio`. */
+@font-face { font-family: 'Baloo 2'; font-weight: 600; font-display: swap; src: url('/baloo-2-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; font-display: swap; src: url('/baloo-2-latin-800-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Baloo 2'; font-weight: 600; font-display: swap; src: url('/baloo-2-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; font-display: swap; src: url('/baloo-2-latin-ext-800-normal.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --ink: #14213d;
+  --sea: #0b3d91;
+  --sea2: #1565c0;
+  --sun: #ffca3a;
+  --leaf: #2bb673;
+  --coral: #ff595e;
+  --card: #ffffff;
+  --mute: #6b7a99;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body { font-family: 'Baloo 2', 'Trebuchet MS', 'Segoe UI', Roboto, Arial, sans-serif; font-weight: 600; color: var(--ink); -webkit-text-size-adjust: 100%; }
+button { font-family: inherit; font-weight: 800; border: 0; cursor: pointer; color: inherit; touch-action: manipulation; -webkit-appearance: none; }
+button:disabled { opacity: .55; cursor: default; }
+input { font-family: inherit; font-weight: 800; -webkit-appearance: none; }
+h1, h2, h3 { margin: 0; font-weight: 800; line-height: 1.1; }
+img.emo { width: 1.15em; height: 1.15em; vertical-align: -0.2em; display: inline-block; }
+
+/* map */
+.m-ocean { fill: #a9dcf7; }
+.m-grid { fill: none; stroke: #ffffff; stroke-opacity: .35; stroke-width: .6; vector-effect: non-scaling-stroke; }
+.m-land { fill: #f4e3b5; stroke: #8a7a55; stroke-width: .7; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.m-other { fill: #e3dcc6; }
+
+@keyframes pop { 0% { -webkit-transform: scale(.3); transform: scale(.3); opacity: 0; } 70% { -webkit-transform: scale(1.12); transform: scale(1.12); opacity: 1; } 100% { -webkit-transform: scale(1); transform: scale(1); } }
+@keyframes bob { 0%, 100% { -webkit-transform: translateY(0); transform: translateY(0); } 50% { -webkit-transform: translateY(-10px); transform: translateY(-10px); } }
+@keyframes spin { from { -webkit-transform: rotate(0); transform: rotate(0); } to { -webkit-transform: rotate(360deg); transform: rotate(360deg); } }
+@keyframes wobble { 0%, 100% { -webkit-transform: rotate(-3deg) translateX(-3px); transform: rotate(-3deg) translateX(-3px); } 50% { -webkit-transform: rotate(3deg) translateX(3px); transform: rotate(3deg) translateX(3px); } }
+@keyframes fadeUp { from { opacity: 0; -webkit-transform: translateY(24px); transform: translateY(24px); } to { opacity: 1; -webkit-transform: none; transform: none; } }
+.pop { -webkit-animation: pop .5s ease-out both; animation: pop .5s ease-out both; }
+.bob { -webkit-animation: bob 2s ease-in-out infinite; animation: bob 2s ease-in-out infinite; }
+.spin { -webkit-animation: spin 4s linear infinite; animation: spin 4s linear infinite; }

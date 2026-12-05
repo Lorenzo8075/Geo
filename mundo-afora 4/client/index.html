@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3d91">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <title>Mundo Afora</title>
+  <link rel="icon" href="/emoji/1f30e.svg">
+</head>
+<body class="phone">
+  <div id="app"><div class="boot">🌎</div></div>
+  <noscript>Ative o JavaScript para jogar. / Turn on JavaScript to play.</noscript>
+  <script>
+    // Safety net: if the game code can't start on this browser, say so instead of a blank screen.
+    window.__booted = false;
+    window.onerror = function () { window.__bootError = true; };
+    setTimeout(function () {
+      if (window.__booted) return;
+      var el = document.getElementById('app');
+      el.innerHTML = '<div class="boot-fail"><p>Não carregou? / Not loading?</p><button onclick="location.reload()">Recarregar / Reload</button><small>' + navigator.userAgent.replace(/</g, '') + '</small></div>';
+    }, 9000);
+  </script>
+  <script type="module" src="./phone/main.js"></script>
+</body>
+</html>
