@@ -14,8 +14,7 @@ import { topology } from 'topojson-server';
 import { MAP, TIERS, POPULATION, EXCLUDE, NO_SHAPE, BR_STATES } from './source-data.mjs';
 
 const require = createRequire(import.meta.url);
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const out = (p) => path.join(root, p);
+const root = path.resolve(path.dirname(decodeURIComponent(new URL(import.meta.url).pathname)), '..');const out = (p) => path.join(root, p);
 fs.mkdirSync(out('data'), { recursive: true });
 fs.mkdirSync(out('public/maps'), { recursive: true });
 fs.mkdirSync(out('public/flags'), { recursive: true });
